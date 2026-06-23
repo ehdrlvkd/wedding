@@ -1,0 +1,25 @@
+.root {
+  text-align: center;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 10px;
+  color: var(--accent);
+  margin: 0 0 var(--space-3);
+}
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.4;
+  margin: 0 0 var(--space-3);
+}
+.sub {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 28ch;
+}

@@ -1,0 +1,158 @@
+/* ============================================================
+   결정적 순간 (ProposeZone) — 개발1팀 OWNER
+   상태 흐름:
+     1. !accepted          → 편지 + Yes/No CTA 표시
+     2. accepted           → MemoryMontage 전체화면 오버레이 (섹션은 뒤에 대기)
+     3. accepted+closed    → afterYes 메시지 (주마등 닫힌 후)
+   ============================================================ */
+
+.root {
+  text-align: center;
+  /* 섹션 진입 시 배경을 살짝 어둡게 → 편지 집중 효과 */
+  background: color-mix(in srgb, var(--ground) 92%, #3b322a 8%);
+  position: relative;
+}
+
+/* ── 편지 영역 ──────────────────────────────────────── */
+.letter {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 4.5vw, 19px);
+  line-height: 1.95;
+  color: var(--text);
+  margin-bottom: var(--space-5);
+  text-align: left; /* 편지는 좌정렬 — 가독성 */
+}
+
+.para {
+  margin: 0 0 var(--space-2);
+  /* 섹션 reveal 후 순차 페이드인 */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.6s ease both;
+  animation-delay: calc(var(--i, 0) * 0.18s + 0.35s);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 질문 & 버튼 ─────────────────────────────────────── */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.question {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5.5vw, 26px);
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+  /* 편지 다음에 등장 — 약간 지연 */
+  opacity: 0;
+  animation: fadeUp 0.7s ease both;
+  animation-delay: 0.2s;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  align-items: center;
+  /* No 버튼이 transform 으로 영역 밖으로 나갈 수 있도록 */
+  overflow: visible;
+  position: relative;
+}
+
+.yes {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 32px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.yes:hover {
+  opacity: 0.88;
+  transform: scale(1.04);
+}
+
+.yes:active {
+  transform: scale(0.97);
+}
+
+.no {
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  cursor: pointer;
+  position: relative; /* transform 기준점 */
+  -webkit-tap-highlight-color: transparent;
+  /* transition은 useRunawayButton 훅이 inline style로 주입 */
+}
+
+/* ── reduced-motion 힌트 ─────────────────────────────── */
+.hint {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-soft);
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* ── Yes 이후 메시지 (주마등 닫힌 후) ───────────────────── */
+.after {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5.5vw, 26px);
+  line-height: 1.75;
+  color: var(--accent);
+  margin: 0;
+  /* 주마등이 닫히는 순간 처음 마운트되므로 animation-fill-mode: both 유지 */
+  animation: heartbeat 0.7s ease both;
+}
+
+@keyframes heartbeat {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── 접근성 & reduced-motion ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .para,
+  .question,
+  .after {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .yes {
+    transition: none;
+  }
+}

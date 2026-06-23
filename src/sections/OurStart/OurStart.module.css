@@ -1,0 +1,24 @@
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 11px;
+  color: var(--accent);
+  margin: 0 0 var(--space-3);
+}
+.date {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 0 0 var(--space-1);
+}
+.place {
+  color: var(--text-soft);
+  font-size: 14px;
+  margin: 0 0 var(--space-3);
+}
+.story {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 0;
+}

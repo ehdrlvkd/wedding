@@ -1,0 +1,18 @@
+.root {
+  text-align: center;
+}
+.message {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.7;
+  margin: 0 0 var(--space-4);
+}
+.share {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  cursor: pointer;
+}

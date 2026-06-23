@@ -1,0 +1,32 @@
+/* ============================================================
+   디자인 토큰 — 01 따뜻한 필름 (CONTRACT: 모든 색·타입·간격의 단일 소스)
+   ⚠️ 이 파일은 공통 컨트랙트입니다. 팀별 작업 시 값만 참조하고
+      여기 변수를 임의로 바꾸지 마세요(변경은 메인 통합실 합의).
+   ============================================================ */
+:root {
+  color-scheme: only light;
+
+  /* palette */
+  --ground: #efe4d6;       /* 웜 베이지/크림 배경 */
+  --text: #3b322a;         /* 본문 */
+  --text-soft: #6b5d4f;    /* 보조 텍스트 */
+  --accent: #c2674b;       /* 로즈브라운 포인트 */
+  --stamp: #e0962f;        /* 필름 날짜 스탬프 오렌지 */
+  --line: rgba(59, 50, 42, 0.18);
+
+  /* type */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+
+  --radius: 14px;
+  --maxw: 480px;
+}

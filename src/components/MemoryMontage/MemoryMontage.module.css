@@ -1,0 +1,331 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  height: calc(var(--vh, 1vh) * 100);
+  background-color: var(--ground, #f5f2eb);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+  box-sizing: border-box;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--text-base, #3b322a);
+  margin: var(--space-2) 0 var(--space-4);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================
+   Phase 1: 주마등 (Montage Screen)
+   ========================================== */
+.montageContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #120e0b; /* 극적 반전을 위한 다크 톤 */
+  overflow: hidden;
+  z-index: 8010;
+}
+
+.montageCard {
+  background-color: #ffffff;
+  padding: 12px 12px 32px;
+  border-radius: 4px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 280px;
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  /* staggered 애니메이션 트리거를 위해 컴포넌트 내 인라인 애니메이션 사용 예정이나 기본 세팅 */
+  animation: flashMontage 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.montageImageWrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #222;
+}
+
+.montageImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.montageCaption {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: #333333;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+@keyframes flashMontage {
+  0% {
+    transform: scale(0.4) rotate(15deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    filter: brightness(2.2); /* 찰나의 카메라 플래시 광원 오버랩 */
+  }
+  35% {
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1.05) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   Phase 2: 추억 벽 (Collage Wall)
+   ========================================== */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2열 배치로 뷰포트 내 배치 극대화 */
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto var(--space-4);
+  padding: 0 var(--space-1);
+  box-sizing: border-box;
+  animation: wallFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wallFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.photo {
+  background-color: #ffffff;
+  padding: 8px 8px 24px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photo:hover, .photo:focus {
+  transform: scale(1.08) rotate(0deg) !important; /* 틸트 복구 및 확대 */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  outline: none;
+}
+
+.photoImageWrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: rgba(59, 50, 42, 0.06);
+}
+
+.photoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoCaption {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--text-base);
+  margin-top: 8px;
+  text-align: center;
+  width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   Phase 3: 확대 카드 모달 (Modal Card)
+   ========================================== */
+.cardBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8200;
+  background-color: rgba(18, 14, 11, 0.85); /* 딤처리 강화 */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  box-sizing: border-box;
+  animation: backdropFade 0.25s ease-out;
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card {
+  background-color: #ffffff;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333333;
+  box-sizing: border-box;
+  animation: cardZoom 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.cardImageWrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: #000;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cardMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--space-3);
+  gap: var(--space-1);
+}
+
+.cardDate {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--accent, #b8860b);
+  font-weight: 600;
+  margin: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+  text-align: center;
+}
+
+.cardRecord {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555555;
+  text-align: center;
+  margin: var(--space-1) 0 0;
+  max-width: 260px;
+  word-break: keep-all;
+}
+
+.close {
+  margin-top: var(--space-3);
+  border: 1px solid #dddddd;
+  background-color: #fcfcfc;
+  color: #555555;
+  border-radius: 999px;
+  padding: 6px 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.close:hover, .close:focus {
+  background-color: #f3f3f3;
+  border-color: #cccccc;
+  outline: none;
+}
+
+/* 하단 액션 버튼 영역 */
+.footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: var(--space-2) 0;
+}
+
+.continue {
+  border: 1px solid var(--accent, #b8860b);
+  background-color: var(--accent, #b8860b);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 12px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.2);
+}
+
+.continue:hover, .continue:focus {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* ==========================================
+   Reduced Motion (모션 감소 환경 대응)
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .montageCard,
+  .wall,
+  .photo,
+  .cardBackdrop,
+  .card,
+  .continue {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .photo:hover, .photo:focus {
+    transform: scale(1.02) !important;
+  }
+}

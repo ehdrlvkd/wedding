@@ -1,0 +1,41 @@
+.root {
+  text-align: left;
+}
+.stamp {
+  font-family: var(--font-mono);
+  color: var(--stamp);
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  margin: 0 0 var(--space-4);
+}
+.kicker {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 11px;
+  color: var(--accent);
+  margin: 0 0 var(--space-2);
+}
+.title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.22;
+  margin: 0 0 var(--space-3);
+}
+.title span {
+  display: block;
+}
+.names {
+  font-family: var(--font-serif);
+  color: var(--text-soft);
+  font-size: 16px;
+  margin: 0;
+}
+.cue {
+  margin-top: var(--space-4);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
