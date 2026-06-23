@@ -24,7 +24,6 @@ export const content: SiteContent = {
 
   gallery: {
     heading: "함께한 순간들",
-    note: "사진을 넘기면 우리의 시간이 조금씩 흘러요",
   },
 
   invitation: {
@@ -50,5 +49,5 @@ export const content: SiteContent = {
     message: "여기까지 천천히 읽어줘서 고마워. 너와의 모든 날이 내겐 선물이야.",
   },
 
-  bgm: { src: "/audio/bgm.mp3", label: "배경음악 켜기" },
+  bgm: { src: "/audio/bgm.mp3" },
 };

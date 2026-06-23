@@ -23,24 +23,12 @@ export function MemoryMontage({ active, photos, title, onClose }: MemoryMontageP
   const [phase, setPhase] = useState<"montage" | "wall">("montage");
   const [montageIndex, setMontageIndex] = useState(0);
   const [selected, setSelected] = useState<Photo | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   
   const modalRef = useRef<HTMLDivElement>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  // 1. OS 모션 감소(prefers-reduced-motion) 설정 감지
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mediaQuery.matches);
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setReducedMotion(e.matches);
-    };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  // 2. Phase 1 (주마등) ➔ Phase 2 (추억 벽) 애니메이션 시퀀스 제어
+  // Phase 1 (주마등) ➔ Phase 2 (추억 벽) 애니메이션 시퀀스 제어
   useEffect(() => {
     if (!active) return;
 
@@ -66,7 +54,7 @@ export function MemoryMontage({ active, photos, title, onClose }: MemoryMontageP
     }, 2500);
 
     return () => clearInterval(interval);
-  }, [active, photos, reducedMotion]);
+  }, [active, photos]);
 
   // 3. 확대 모달 접근성 기능 (ESC 닫기 & Focus Trap)
   useEffect(() => {

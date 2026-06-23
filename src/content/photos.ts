@@ -8,28 +8,9 @@
    ============================================================ */
 import type { Photo } from "./content.types";
 
-/** 
- * 이미지 base 경로 (단일 소스).
- * 로컬 개발 시에는 "/images" 이며, 외부 스토리지(R2/S3/Cloudinary 등)로 
- * 이전할 경우 해당 CDN 주소(예: "https://cdn.my-wedding.pages.dev/images")로 대체합니다.
- * 
- * 대안: 환경 변수(VITE_PHOTO_BASE)가 지정되어 있다면 이를 우선하여 사용합니다.
- */
-export const PHOTO_BASE = import.meta.env.VITE_PHOTO_BASE || "/images";
-
-/**
- * 이미지 원본 파일명 혹은 절대 경로를 기반으로 완성된 주소를 반환합니다.
- * 절대 경로(http://, https://, data:)로 시작하는 리소스는 PHOTO_BASE를 적용하지 않고 그대로 반환합니다.
- */
-export const photoUrl = (src: string): string => {
-  if (/^(https?:\/\/|data:)/i.test(src)) {
-    return src;
-  }
-  // PHOTO_BASE의 끝 슬래시 여부에 상관없이 안전하게 경로를 조립합니다.
-  const base = PHOTO_BASE.endsWith("/") ? PHOTO_BASE.slice(0, -1) : PHOTO_BASE;
-  const path = src.startsWith("/") ? src : `/${src}`;
-  return `${base}${path}`;
-};
+// ponytail: R2/외부 CDN으로 이전할 경우 이 PHOTO_BASE 상수 한 줄만 외부 주소로 교체하면 됩니다.
+export const PHOTO_BASE = "/images";
+export const photoUrl = (src: string): string => `${PHOTO_BASE}/${src}`;
 
 /**
  * [개발2팀 협업용] 사진 + 기록(주마등 추억 벽)

@@ -27,7 +27,6 @@ export interface OurStartContent {
 
 export interface GalleryContent {
   heading: string;
-  note?: string;
 }
 
 export interface InvitationContent {
@@ -53,7 +52,6 @@ export interface EndingContent {
 export interface BgmContent {
   /** public 기준 경로 (예: /audio/bgm.mp3) */
   src: string;
-  label: string;
 }
 
 /** 사진 한 장 (manifest 항목) — photos.ts 에서 사용 */
@@ -68,8 +66,6 @@ export interface Photo {
   date?: string;
   /** 탭 시 펼쳐지는 기록(추억 메모) — 사용자가 지정 */
   record?: string;
-  width?: number;
-  height?: number;
 }
 
 /** 사이트 전체 콘텐츠 (사진 manifest 제외 — photos.ts 참조) */

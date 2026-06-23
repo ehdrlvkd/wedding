@@ -1,7 +1,6 @@
 import { Children, isValidElement } from "react";
 import type { ReactNode } from "react";
 import { usePager } from "@/hooks/usePager";
-import { InPagerContext } from "./pager-context";
 import styles from "./Pager.module.css";
 
 interface PagerProps {
@@ -18,32 +17,30 @@ export function Pager({ children }: PagerProps) {
   const { containerRef, index, go } = usePager(pages.length);
 
   return (
-    <InPagerContext.Provider value={true}>
-      <div className={styles.pager} ref={containerRef}>
-        {pages.map((page, i) => (
-          <div
-            key={i}
-            data-page
-            className={`${styles.page} ${i === index ? styles.active : ""}`}
-            aria-hidden={i !== index}
-          >
-            {page}
-          </div>
-        ))}
+    <div className={styles.pager} ref={containerRef}>
+      {pages.map((page, i) => (
+        <div
+          key={i}
+          data-page
+          className={`${styles.page} ${i === index ? styles.active : ""}`}
+          aria-hidden={i !== index}
+        >
+          {page}
+        </div>
+      ))}
 
-        <nav className={styles.dots} aria-label="화면 이동">
-          {pages.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
-              aria-label={`${i + 1}번째 화면으로 이동`}
-              aria-current={i === index}
-              onClick={() => go(i)}
-            />
-          ))}
-        </nav>
-      </div>
-    </InPagerContext.Provider>
+      <nav className={styles.dots} aria-label="화면 이동">
+        {pages.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
+            aria-label={`${i + 1}번째 화면으로 이동`}
+            aria-current={i === index}
+            onClick={() => go(i)}
+          />
+        ))}
+      </nav>
+    </div>
   );
 }
